@@ -89,12 +89,82 @@ Sendo o 128.16.1.1 escolhido para o roteador e o 255 para broadcast.
 
 Para a conexão foi usada um Hub-PT com 6 portas e um ISR4331 Router, sendo este o mesmo router usado na rede de classe B. 
 
-[Configuração do gateway para a rede classe C]!
-[image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ffe43ab1-89bb-485c-90f5-da4ad32a89a7)
+[Configuração do gateway para a rede classe C]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ffe43ab1-89bb-485c-90f5-da4ad32a89a7)
 
 Na porta (gigabitEthernet 0/0/0) do roteador é adicionado o gateway da rede. 
 
 ### Configuração dos Roteadores
+
+Para a rede matriz foram escolhidos dois roteadores, sendo um deles para conectar classe B com classe C e o outro interliga a classe A com este último.
+
+Nos roteadores é configurado o gateway da rede.
+
+#### Alterando o hardware do dispositivo 
+
+Para conectar todas as redes, os roteadores tiverem que ser modificados, acrescentando duas portas serial. 
+
+Na parte Physical temos opções de alterações do hardware. 
+
+Primeiro desligamos o dispositivo. 
+![WhatsApp Image 2023-12-10 at 17 12 21](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/42d9c101-01c0-4975-8656-5459a0619fc0)
+
+Após isso, escolhemos a placa NIM-2T e arrastamos até o espaço vazio do dispositivo.
+![WhatsApp Image 2023-12-10 at 17 14 49](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/b34eca63-a3cc-42fa-838b-b9004b3dbf81)
+
+Terminando com este aspecto:
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/d3af4798-a436-4e38-a65c-da6657f67225)
+
+Após isso, devemos somente religar o dispositivo. 
+
+O procedimento foi feito para todos os roteadores que conectam mais de duas redes. 
+
+Agora prosseguiremos para a configuração de ip's e rotas
+
+#### Configurando o ip para o roteador da classe A
+
+No router1 
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ce9bc61a-d8d8-4c80-80fc-c8ffa75bbd80)
+
+Foi configurado na porta gigabitEthernet 0/0/0 foi configurado o ip de gateway da rede de classe A
+[Configuração do gateway da classe A]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/e333a2b5-24e3-41a6-9cd0-ba5e9fd8ead3)
+
+Na porta serial 0/1/0 foi configurado um ip com uma sub-rede somente para os roteadores
+[Configuração da rede entre roteadores]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/8374e0f8-88f4-420b-8081-4e4782a657cb)
+
+Cabe ressaltar a escolha da sub-rede 10.14.0 ao invés de 10.14.1, isso se dá pois o roteador já havia sido configurado com um ip da sub-rede 10.14.1 e o mesmo roteador não pode possuir dois ip's da mesma rede, portanto foi necessário a criação de uma rede diferente para esta porta, outra observação, esta sub-rede vai existir somente entre os dois roteadores, o que permite a comunicação entre eles. 
+
+#### Criando rotas para a comunicação da classe A
+
+Clicando em static podemos configurar a rota estática da rede
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/c0af2868-29c3-46a0-8cca-b00d1e450b19)
+
+A rota é essencial para manter a comunicação na internet, ela que orienta os pacotes o caminho que deve ser percorrido até chegar no destino.
+
+Para configurar uma rota primeiro devemos saber em qual rede queremos chegar
+
+
+
+No router0
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/09c2e323-8a56-4b79-b0aa-158a08a67115)
+
+Foi configurado na porta gigabitEthernet 0/0/1 o ip do gateway da rede de classe B 
+
+ip - 128.16.1.1
+
+máscara - 255.255.255.0
+
+[Configuração do gateway da classe B]
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/7af0c8e1-e073-4e6d-ba0d-7d913ff430ef)
+
+Na porta gigabitEthernet 0/0/0 o ip do gateway da rede de classe C
+
+ip - 192.168.1.1
+
+máscara - 255.255.255.0
+
+[Configuração do gateway da classe C]
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/c998e4ef-6faa-474a-a7e5-66a02550d1d0)
+
 
 
 
