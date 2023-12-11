@@ -140,9 +140,17 @@ Clicando em static podemos configurar a rota estática da rede
 
 A rota é essencial para manter a comunicação na internet, ela que orienta os pacotes o caminho que deve ser percorrido até chegar no destino.
 
-Para configurar uma rota primeiro devemos saber em qual rede queremos chegar
+Para configurar uma rota primeiro devemos saber em qual rede queremos chegar. 
+As redes ficaram sendo as seguintes: Classe A 10.14.1.0, Classe B 128.16.1.0, Classe C 192.168.1.0. 
 
+Se queremos montar uma comunicação entre a rede A e B, precisamos apontar o endereço da rede, a mascara e o próximo roteador que iremos passar, nesse caso será o configurado com o ip 10.14.0.151 (a rede que comunica os roteadores). 
 
+[Configurando a rota estática A - B]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/92134573-4a31-44cb-9d7b-4ab52a0f8ea8)
+
+após isso clicamos em adicionar. 
+Repetimos isso para comunicar a rede de classe A com a rede de classe C
+[Configurando rota estática A - C]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/dde6a575-08f5-4b48-b5d5-c596ee04d67e).
+As próximas configurações precisam ser feitas no router0
 
 No router0
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/09c2e323-8a56-4b79-b0aa-158a08a67115)
@@ -165,12 +173,73 @@ máscara - 255.255.255.0
 [Configuração do gateway da classe C]
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/c998e4ef-6faa-474a-a7e5-66a02550d1d0)
 
+(lembrando que fizemos todo roteador com mais de duas redes precisa passar pela alteração de hardware citada acima)
 
+Na porta serial 0/1/0 adicionamos o ip criado para a comunicação entre roteadores 10.14.0.151 (o ip nesta porta)
+
+[Configurando a porta serial]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/9f1857d7-3d80-445b-9fdc-802948cfc4ad)
+
+Pela forma como está, tendo duas redes conectadas (classe B e C) ela mantém comunicação entre ambas, entretanto para comunicar com a rede de classe A é necessário construir a rota até esta rede. 
+
+O processo é semelhante ao do router1, mas faz o caminho inverso, agora precisamos chegar na rede 10.14.1.0, de mascara 255.255.255.0, e o proximo roteador é 10.14.0.150 
+
+[Criando rota B/C - A]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/b963ea9a-9299-4754-99aa-c2f83b1c6137)
+
+Por fim clicamos em adicionar e a rota aparecerá na tabela de endereços de rede.
+
+Como este último roteador possui as duas redes, o roteador só precisa encontrar mais uma, portanto uma única rota é necessária.
+
+Vale lembra também que há apenas dois roteadores, caso houvesse um caminho maior, cada um deles deveriam receber a configuração de rota até que todo o caminho entre as rede fosse mapeado. 
+
+Visão externa dos roteadores 
+[Roteadores da rede Matriz]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/4e23113f-578f-4454-bcbf-68a60de63666)
 
 
 # Testes
+Os testes serão feitos por ping, via terminal 
+
+Escolhemos uma máquina
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/23ee0938-6f26-4375-91a5-3eb9736c901d)
+
+Clicamos em Dekstop e depois em Command Prompt
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/373b8060-7e49-4486-a68f-18510aa90c75)
+
+Inserimos os comandos necessários 
+
 ## Testes entre a mesma rede
+#### Classe A
+[Teste da rede de classe A]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/d8a7bed7-fc4b-4ae3-b1d6-27138ec76934)
+
+Podemos ver que há comunicação entre as máquinas. 
+Os tempos mínimo, médio e máximo estão zerados, devemos lembrar que o packet tracer é um ambiente simulado, nem sempre será de acordo com a realidade. 
+
+#### Classe B
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/2048a77e-38ef-4819-bf1a-4a52ea7e24c6)
+
+#### Classe C
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/54c82aaa-1ec7-4ace-8d26-5f42e349d755)
+
+
 ## Teste entre redes diferentes 
+Agora seguiremos para o teste entre redes diferentes
+
+#### Classe A - B - C
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/5068b68e-32ab-4fd2-9afb-49754458e106)
+
+Podemos observar que houve 25% de perda, mas o computador conseguiu fazer a comunicação. Isso se dar pois essa comunicação agora passa por um roteamento, é um "caminho mais longo" e pode gerar perdas, outro ponto para observar que comprova a distancia é o tempo que ele apresenta de resposta, sendo um média de 2ms e 6ms 
+
+#### Classe B - A - C
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/171aab98-fbb8-4fe4-b9d6-ad8c0cd06e7c)
+
+#### Classe C - A - B 
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/3a5cf583-cd65-4b50-b339-18b7cd74de31)
+
+### Testes em modo simulação
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/2a39f086-abb9-4d91-a868-79fbb8d30d2b
+
+Na simulação foi feito o envio de pacote entre todas as redes. 
+Algumas características da simulação são por conta do próprio simulador, por vezes é necessário reiniciar o teste, mas no fim pode-se ver que todos as comunicações foram bem sucedidas.  
 
 # Considerações dessa primeira parte
-  A proposta era somente apresentar conexão, o modelo criado e simulado não leva em consideração questões de layout ou segurança, portanto funciona como teste e exemplificação da conexão entre redes, mas para um modelo real a rede deve possuir mais robustez, segurança e um design apropriado.  
+  A proposta era somente apresentar conexão, o modelo criado e simulado não leva em consideração questões aprofundadas de layout ou segurança, portanto funciona como teste e exemplificação da conexão entre redes, mas para um modelo real a rede deve possuir mais robustez, segurança e um design apropriado.  
