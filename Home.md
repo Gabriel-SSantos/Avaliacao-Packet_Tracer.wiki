@@ -18,11 +18,11 @@ Avaliação Packet Tracer
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/852962b6-0006-4bd7-9aee-9fe25c05217b)
 
 
-#Contexto: 
+# Contexto: 
 Na Empresa EHNOS, o proprietário quer que todos os computadores da empresa estejam conectados em rede com internet. Diante de problema, contratou você que é o responsável por tecnologia para organizar e montar toda a rede! 
 O proprietário disse em uma conversa com você que são 25 computadores. E ele pergunta a você o que é preciso para que ele possa montar toda a rede e também confirmou que quer todo o desenho (layout) de como vai ficar toda a estrutura e ele também quer uma rede rápida para transferir muitos arquivos.  
 
-#Requisitos: 
+# Requisitos: 
 25 computadores{
   10 de ip classe A
   10 de ip classe B
