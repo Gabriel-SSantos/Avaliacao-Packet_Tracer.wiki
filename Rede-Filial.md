@@ -174,8 +174,6 @@ Fechamos o PC Wireless e voltamos para o desktop, agora clicamos em ip configura
 
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/243cb9f3-0873-49b1-bcb3-ae726edebacb)
 
-![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/837592a4-7afe-462c-9234-aeac0cfbaf05)
-
 Nele devemos adicionar a configuração da rede, a rede está com o endereço 128.16.4.0 
 
 o ip desta máquina será 128.16.4.2, máscara 255.255.255.0, gateway 128.16.4.1 e DNS 1.1.1.1
