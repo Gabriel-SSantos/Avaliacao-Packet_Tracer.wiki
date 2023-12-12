@@ -2,8 +2,6 @@ Aluno: Gabriel da Silva Santos
 
 Disciplina: Redes de Computadores
 
-
-
 Instituição: Instituto Federal de Educação, Ciência e Tecnologia do Maranhão 
 
 Professor: [Paulo Henrique S. Barbosa](https://github.com/agenteph)
