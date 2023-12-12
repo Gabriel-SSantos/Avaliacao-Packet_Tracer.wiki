@@ -393,8 +393,48 @@ Podemos ver que está tendo envio e recebimento de pacotes, exceto para o caso d
 
 Podemos ver que a conexão está funcionando. 
 
+### Teste no modo simulação 
+
+#### Rede Matriz A para Filial 
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/d94c499a-39ea-4aab-9c13-a7b0e96accfe
+
+Os pacotes cumpriram com o esperado, por vezes foi necessário refazer o teste por limitações no packet tracer 
+
+#### Rede Matriz B para Filial 
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/2e0a9a06-9d09-4c74-a6f4-2bdd4beee3cc
+
+Percebemos que não é possivel passar mais de dois pacotes por um hub ao mesmo tempo, isso resultará em perda, com uma troca de dispositivo podemos chegar no resultado esperado para a rede. 
+
+#### Rede Matriz C para Filial 
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/3019b97b-8c98-42a6-9d82-618e8b5f0d3f
+
+Foi percebido um problema no último pacote, eles se perdiam no roteador, por isso foi checado a rota para a rede filial B routerwifi e foi percebido que está correta, houve uma troca de dispositivo e então as redes se comunicaram. Dispositivo que não transmitiu foi o PC-PT 21 (Mais para frente veremos o que houve)
+
+#### Rede Filial para Matriz A
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/8e2acf5c-55f1-442c-baa0-0ef4ad65ddc5
+
+Tudo funciona normalmente 
+
+#### Rede Filial para Matriz B
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/6fd29cd1-69cf-46b1-8b86-87a4cf60a65e
+
+Funcionando corretamente 
+
+#### Rede Filial para Matriz C
+
+https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/dcade154-82c6-4308-9c21-f3da62022ea8
+
+Houve um problema não esperado, novamente com a máquina 21, após abrir para verificar as configurações, percebeu-se que o gateway estava configurado com 192.168.1.10, sendo que o gateway da rede é 192.168.1.1, esse erro (de digitação nesse caso) fica de exemplo para percebemos a importância do gateway, o dispositivo não estava encontrando o caminho para fora da rede e nem mesmo estava recebendo pacote, mas tendo ajustado a rede comunicação funcionou como o esperado. 
+
 # Considerações finais 
 Novamente não foi levado em conta requisitos de segurança, o modelo é apenas para teste e aprendizado, não deve ser usado em situações reais. 
 
-A opção do router wifi e do access point foram por razões didáticas, para exemplificação da importância do NAT 
+A opção do router wifi e do access point foram por razões didáticas, para exemplificação da importância do NAT. 
+
+Erros durante a simulação ficaram para servir de exemplo, mas foram corrigidos. 
  
