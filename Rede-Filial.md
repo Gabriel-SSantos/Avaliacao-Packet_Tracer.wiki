@@ -1,11 +1,11 @@
 # Introdução 
 A rede a seguir é uma continuação da atividade, dentro da proposta a empresa anterior cresceu e agora possui uma filial, fomos novamente contratados para montar a rede dessa empresa e agora também conectar os dois prédios.
 
-#Contexto 
+# Contexto 
 Na Empresa EHNOS, o proprietário “É o cara” gostou muito do seu trabalho e toda a rede está funcionando perfeitamente! A empresa cresceu tanto que agora tem FILIAIS! E NOVAMENTE o proprietário quer contar com você para ampliar a rede!!! 
 A empresa agora conta com um novo prédio que agora é uma filial! E ele pediu para você que quer uma nova rede no segundo prédio com novamente 25 computadores.  Ele confia no seu trabalho, e quer comunicação total entre os dois prédios! Ou seja, você deve colocar todas as duas redes comunicando uma com a outra. Ele é ambicioso e quer os dois prédios com internet! Compartilhando arquivos! E dois ambientes para reuniões com roteadores sem fio. 
 
-#Rede Filial 
+# Rede Filial 
 [Rede filial]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ccd2e48c-1d4e-4171-a913-2888434641bf)
 
 ### Requisitos
@@ -19,7 +19,7 @@ Cabos Copper Straight-Through
 Cabos Serial DCE
 
 
-##Configuração e Montagem
+## Configuração e Montagem
 A rede de classe A foi colocada em um switch 2960-24TT com 2 hub's-PT cada um com 5 computadores em cada, utilizando o cabo Coppet Straight-Through, os demais computadores foram conectados diretamente no switch, a rede também possui um servidor para distribuição de ip DHCP e por fim conectado ao roteador pela porta gigabitEthernet 0/0/0
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/33c952ef-ee2b-45f2-a5f6-779b3b9ce30f)
 
@@ -393,7 +393,7 @@ Podemos ver que está tendo envio e recebimento de pacotes, exceto para o caso d
 
 Podemos ver que a conexão está funcionando. 
 
-#Considerações finais 
+# Considerações finais 
 Novamente não foi levado em conta requisitos de segurança, o modelo é apenas para teste e aprendizado, não deve ser usado em situações reais. 
 
 A opção do router wifi e do access point foram por razões didáticas, para exemplificação da importância do NAT 
