@@ -9,7 +9,25 @@ Avaliação Packet Tracer
   Concluído a disciplina de redes de computadores, foi passada como avaliação montar uma rede simulada no programa Cisco Packet Tracer. A primeira parte da atividade consiste em montar uma rede com 25 computadores, configurar os Ip's sendo 10 deles classe A, 10 clase B e 5 classe C, as redes deverão ser ligadas utilizando 2 hub's e 3 switch's (modelos de uso livre), após a conexão, a rede deve ser testada pelo ping e ela toda deve estar se comunicando. Na simulação realizada, foi utilizado, além dos hub's e switch's, dois roteadores, os resultados atingiram o esperado para essa primeira parte. 
 
 # Montando a Rede Matriz 
-[Rede Matriz Completa]![Rede  Matriz completa](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/42099a93-f289-4919-b92e-ab77727bdffc)
+[Rede Matriz Completa]
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/852962b6-0006-4bd7-9aee-9fe25c05217b)
+
+
+#Contexto: 
+Na Empresa EHNOS, o proprietário quer que todos os computadores da empresa estejam conectados em rede com internet. Diante de problema, contratou você que é o responsável por tecnologia para organizar e montar toda a rede! 
+O proprietário disse em uma conversa com você que são 25 computadores. E ele pergunta a você o que é preciso para que ele possa montar toda a rede e também confirmou que quer todo o desenho (layout) de como vai ficar toda a estrutura e ele também quer uma rede rápida para transferir muitos arquivos.  
+
+#Requisitos: 
+25 computadores{
+  10 de ip classe A
+  10 de ip classe B
+  5 de ip classe C
+}
+2 hub's 
+3 switch's 
+2 routeadores 
+cabos serial DCE
+cabos Copper Straight-Through
 
 ## Processo de Montagem e configuração 
 Aqui irão alguns detalhes do processo de montagem e configuração das redes 
@@ -18,7 +36,9 @@ Aqui irão alguns detalhes do processo de montagem e configuração das redes
 #### Classe A
 Para a rede classe A, foi escolhido a faixa de rede 10.14.1.0/24
 *** 
-[Configuração Ip classe A] ![imagem](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ec826cc6-94f4-4471-a0d2-01bafb1ff31e)
+[Configuração Ip classe A] 
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ca66bc53-32e3-4492-83cd-b1de6039b157)
+
 
 Sendo este computador de exemplo a rede foi configurada com 
 
