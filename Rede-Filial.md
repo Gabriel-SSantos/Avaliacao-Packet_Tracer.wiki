@@ -1,19 +1,23 @@
 # Introdução 
-A rede a seguir é uma continuação da atividade, dentro da proposta a empresa anterior cresceu e agora possui uma filial, fomos novamente contratados para montar a rede dessa empresa e agora também conectar os dois prédios. Esta rede possui .... 
+A rede a seguir é uma continuação da atividade, dentro da proposta a empresa anterior cresceu e agora possui uma filial, fomos novamente contratados para montar a rede dessa empresa e agora também conectar os dois prédios.
+
+#Contexto 
+Na Empresa EHNOS, o proprietário “É o cara” gostou muito do seu trabalho e toda a rede está funcionando perfeitamente! A empresa cresceu tanto que agora tem FILIAIS! E NOVAMENTE o proprietário quer contar com você para ampliar a rede!!! 
+A empresa agora conta com um novo prédio que agora é uma filial! E ele pediu para você que quer uma nova rede no segundo prédio com novamente 25 computadores.  Ele confia no seu trabalho, e quer comunicação total entre os dois prédios! Ou seja, você deve colocar todas as duas redes comunicando uma com a outra. Ele é ambicioso e quer os dois prédios com internet! Compartilhando arquivos! E dois ambientes para reuniões com roteadores sem fio. 
 
 #Rede Filial 
-[Rede filial]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/9b7f1ed0-e4b5-4f84-b4b9-3c51a1c044a2)
+[Rede filial]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/ccd2e48c-1d4e-4171-a913-2888434641bf)
 
-### Requisitos obrigatórios
-20 computadores
+### Requisitos
+20 computadores 
 5 notebooks
-2 roteadores wifi 
-1 servidor 
+2 wifi's
+1 servidor
+2 hub's
+1 siwtch 
+Cabos Copper Straight-Through
+Cabos Serial DCE
 
-### Equipamentos adicionais 
-switch
-hub
-roteador
 
 ##Configuração e Montagem
 A rede de classe A foi colocada em um switch 2960-24TT com 2 hub's-PT cada um com 5 computadores em cada, utilizando o cabo Coppet Straight-Through, os demais computadores foram conectados diretamente no switch, a rede também possui um servidor para distribuição de ip DHCP e por fim conectado ao roteador pela porta gigabitEthernet 0/0/0
@@ -190,9 +194,10 @@ Nesse caso basta selecionar o DHCP na aba config, o router wifi já foi configur
 
 ## Conectando a rede matriz com a filial 
 
-Para essa conexção foi usado um router, Este também possui um servidor para acesso da internet.
+Para essa conexão foi usado um router
 
-![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/5f1068f9-afc4-4e2e-b364-dee8a7ab1839)
+![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/0ca77525-0cd3-407c-9ed8-37529df02d33)
+
 
 O roteador é responsável por conectar todas as redes. 
 
@@ -225,10 +230,6 @@ Ele foi configurado da seguinte forma:
 
 a porta 0/0/0 possui o gateway da rede 10.14.2.0 
 
-![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/722bb2c2-4d9c-44b2-9a46-499768ace1c1)
-
-Na porta 0/0/1 ele possui o ip da rede com o servidor web, nesse caso a rede 11.14.1.0, com o ip 11.14.1.1
-
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/77284edd-e1aa-4b8f-af9e-fdf741d135c8)
 
 Na porta serial 0/1/1 ele possui o ip da rede com o router3 (o router anterior) com o ip 192.168.2.1
@@ -253,9 +254,8 @@ Filial A - 10.14.2.0
 Filial B routerWifi wan - 128.16.2.0
 Filial B routerWifi lan - 128.16.3.0
 Filial B accessPoint - 128.16.4.0
-Servidor web - 11.14.1.1
 
-#### Rota Matriz B e C - Filial A - Filial B - Servidor web
+#### Rota Matriz B e C - Filial A - Filial B 
 
 [Rota estática matriz B e C - Filial A]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/08134112-9903-49c3-b63c-e8e8bd84cc14)
 
@@ -267,10 +267,7 @@ Devemos lembrar do ip do next Hop, que nesse caso é o router1, como ip 10.14.0.
 
 [Rota estática Matriz B e C - Filial B access point]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/99ca4e5e-d638-43b7-b294-3706b580aa7e)
 
-[Rota estática Matriz B e C - servidor web]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/897705f4-39d9-438c-8299-2ab439a547a8)
-
-
-#### Rota Matriz A - Filial A - Filial B - servidor web
+#### Rota Matriz A - Filial A - Filial B 
 
 O next hop é o router2, com ip 128.16.0.1
 
@@ -282,7 +279,6 @@ O next hop é o router2, com ip 128.16.0.1
 
 [Rota estática Matriz A - Filial B access point]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/82b08f89-51f6-4a64-91f5-62e4b665b2a6)
 
-[Rota estática Matriz A - servidor web]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/88c113a7-e94e-41cd-9b51-976d1fbb7500)
 
 #### Rota entre redes 
 O router2 conecta a rede filial A, entretanto ele mantém conexão com as rede anteriores e as seguintes, sendo um roteador intermediador entre toda a rede.
@@ -303,15 +299,13 @@ O next hop é o router3, com ip 192.168.2.2
 
 [Rota estática Filial A  - Matriz C]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/498ea4d2-381a-45bb-9d2e-99cf294d2c6b)
 
-#### Rota filial B - Matriz A - B - C - servidor web
+#### Rota filial B - Matriz A - B - C
 
 [Rota estática filial B - matriz A]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/9fd43d31-aa27-463f-8961-46488ba6b900)
 
 [Rota estática filial B - matriz B]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/53df3dc5-a52f-4dcc-ab55-2aa50674ec0b)
 
 [Rota estática filial B - matriz C]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/b1bd8f61-ef95-47cb-b334-2d3426c8de2f)
-
-[Rota estática filial B - servidor web]![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/a4b31f49-3d89-4f8f-b1ae-56c2cb434f3a)
 
 
 ## Testes
@@ -397,7 +391,10 @@ Podemos ver que está tendo envio e recebimento de pacotes, exceto para o caso d
 [Teste rede filial B access point para Matriz]
 ![image](https://github.com/Gabriel-SSantos/Avaliacao-Packet_Tracer/assets/97918580/8568ab19-1b5d-45c2-a550-56e7317385c6)
 
-Podemos ver que a conexão está funcionando 
+Podemos ver que a conexão está funcionando. 
 
+#Considerações finais 
+Novamente não foi levado em conta requisitos de segurança, o modelo é apenas para teste e aprendizado, não deve ser usado em situações reais. 
 
+A opção do router wifi e do access point foram por razões didáticas, para exemplificação da importância do NAT 
  
